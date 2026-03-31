@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web FFmpeg Suite</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load FFmpeg.wasm via unpkg -->
+    <script src="src/ffmpeg.js"></script>
+    <script src="src/index.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Web FFmpeg Suite <span class="badge">WASM</span></h1>
+            <p>Process your videos directly in the browser.</p>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-target="image-to-video">MakeVideoStretch</button>
+            <button class="tab-btn" data-target="compressor">Video Compressor</button>
+        </div>
+
+        <main>
+            <!-- Image to Video Tool -->
+            <section id="image-to-video" class="tool-section active">
+                <form id="itv-settings" class="settings-panel">
+                    <div class="setting-group">
+                        <label>Orientation</label>
+                        <select name="orientation">
+                            <option value="1920:1080">Horizontal 4x2 (1920x1080)</option>
+                            <option value="1080:1920">Vertical 2x4 (1080x1920)</option>
+                            <option value="720:960">Vertical 3x4 (720x960)</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>Stretch Images?</label>
+                        <select name="stretch">
+                            <option value="false">Fit (with padding)</option>
+                            <option value="true">Stretch to fill</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>Image Duration (s)</label>
+                        <input type="number" name="duration" value="5" min="1" max="60">
+                    </div>
+                    <div class="setting-group">
+                        <label>Format</label>
+                        <select name="format">
+                            <option value="mp4">MP4</option>
+                            <option value="avi">AVI</option>
+                        </select>
+                    </div>
+                </form>
+
+                <div class="dropzone" id="itv-dropzone">
+                    <div class="drop-msg">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <p>Drag & Drop Images Here</p>
+                        <sub>(Select multiple image files to process)</sub>
+                    </div>
+                    <input type="file" id="itv-file-input" multiple accept="image/jpeg,image/png,image/webp" hidden>
+                </div>
+            </section>
+
+            <!-- Video Compressor Tool -->
+            <section id="compressor" class="tool-section">
+                <form id="comp-settings" class="settings-panel">
+                    <div class="setting-group">
+                        <label>Target Size (MB)</label>
+                        <input type="number" name="targetSize" value="10" min="1" step="0.5">
+                    </div>
+                </form>
+
+                <div class="dropzone" id="comp-dropzone">
+                    <div class="drop-msg">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <p>Drag & Drop Video File Here</p>
+                        <sub>(Select a single .mp4/.avi video)</sub>
+                    </div>
+                    <input type="file" id="comp-file-input" accept="video/mp4,video/x-msvideo,video/quicktime" hidden>
+                </div>
+            </section>
+
+            <!-- Processing Overlay -->
+            <div id="processing-overlay" class="hidden">
+                <div class="loader"></div>
+                <h3 id="status-text">Loading FFmpeg Core...</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <p id="log-text" class="log-text">Initializing...</p>
+            </div>
+
+            <!-- Result Download -->
+            <div id="result-box" class="hidden">
+                <h3>Processing Complete!</h3>
+                <a id="download-btn" class="btn primary" href="#" download="output.mp4">Download File</a>
+                <button id="reset-btn" class="btn secondary">Start Over</button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
