@@ -1,6 +1,7 @@
 # Web FFmpeg Suite 🎞️
 
 A powerful, fully client-side web application that lets you process and manipulate media directly in your browser without any backend required—powered by [FFmpeg.wasm](https://ffmpegwasm.netlify.app/).
+[Try Here](https://dyal96.github.io/web-ffmpeg/)
 
 ## 🚀 Features
 
